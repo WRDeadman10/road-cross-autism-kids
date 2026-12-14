@@ -21,6 +21,14 @@ namespace RoadCross.UI
         [SerializeField] private CanvasGroup worldLabelGroup;
         [SerializeField] private TMP_Text worldLabelText;
 
+        [Header("Button Halo (BT-23)")]
+        [SerializeField] private Renderer haloRenderer;
+        [SerializeField] private bool haloEnabled = true;
+        [ColorUsage(true, true)]
+        [SerializeField] private Color haloColor = new Color(1.8f, 1.483f, 0.860f, 1f); // #FFD27A * 1.8 HDR
+        [SerializeField] private float haloStage1Alpha = 0.35f;
+        [SerializeField] private float haloMaxAlpha = 1.0f;
+
         [Header("Off-Screen Helper")]
         [SerializeField] private float offscreenAngleDegrees = 50f;
         [SerializeField] private RectTransform fpsOffscreenContainer;
@@ -43,6 +51,7 @@ namespace RoadCross.UI
 
         private CrossingInput _input;
         private MaterialPropertyBlock _capBlock;
+        private MaterialPropertyBlock _haloBlock;
         private Renderer[] _arrowRenderers;
         private MaterialPropertyBlock _arrowBlock;
         private Vector3 _arrowRestLocalPos;
@@ -66,6 +75,7 @@ namespace RoadCross.UI
             }
             _input = new CrossingInput();
             _capBlock = new MaterialPropertyBlock();
+            _haloBlock = new MaterialPropertyBlock();
             _arrowBlock = new MaterialPropertyBlock();
 
             if (arrowRoot != null)
@@ -136,6 +146,7 @@ namespace RoadCross.UI
             {
                 if (arrowRoot != null && arrowRoot.gameObject.activeSelf) arrowRoot.gameObject.SetActive(false);
                 if (worldLabelGroup != null && worldLabelGroup.gameObject.activeSelf) worldLabelGroup.gameObject.SetActive(false);
+                if (haloRenderer != null && haloRenderer.gameObject.activeSelf) haloRenderer.gameObject.SetActive(false);
                 SetOffscreenVisible(false, true);
                 ApplyButtonGlow(0f);
                 return;
@@ -147,7 +158,7 @@ namespace RoadCross.UI
             float pulseT = 0.5f + 0.5f * Mathf.Sin((_hintElapsed / Mathf.Max(2.5f, pulsePeriodSeconds)) * Mathf.PI * 2f);
             float pulseIntensity = Mathf.Lerp(0.6f, 1.0f, pulseT);
 
-            ApplyAlpha(_visibilityAlpha, _glowAlpha, pulseIntensity);
+            ApplyAlpha(_visibilityAlpha, _glowAlpha, pulseIntensity, pulseT);
             UpdateArrowTransform();
             UpdateOffscreenHelper(showStage2);
         }
@@ -221,9 +232,10 @@ namespace RoadCross.UI
             }
         }
 
-        private void ApplyAlpha(float alpha, float glowAlpha, float pulseIntensity)
+        private void ApplyAlpha(float alpha, float glowAlpha, float pulseIntensity, float pulseT = 0f)
         {
             ApplyButtonGlow(glowAlpha * pulseIntensity);
+            ApplyButtonHalo(alpha, glowAlpha, pulseT);
 
             if (worldLabelGroup != null)
             {
@@ -258,6 +270,27 @@ namespace RoadCross.UI
             buttonCapRenderer.GetPropertyBlock(_capBlock);
             _capBlock.SetColor(EmissionColorId, glowColor * (strength * 0.9f));
             buttonCapRenderer.SetPropertyBlock(_capBlock);
+        }
+
+        private void ApplyButtonHalo(float stage1Alpha, float stage2Alpha, float pulseT)
+        {
+            if (haloRenderer == null) return;
+            if (!haloEnabled || stage1Alpha <= 0.001f)
+            {
+                if (haloRenderer.gameObject.activeSelf) haloRenderer.gameObject.SetActive(false);
+                return;
+            }
+
+            if (!haloRenderer.gameObject.activeSelf) haloRenderer.gameObject.SetActive(true);
+            float stage2Breath = Mathf.Lerp(0.55f, haloMaxAlpha, pulseT);
+            float targetAlpha = Mathf.Lerp(haloStage1Alpha, stage2Breath, stage2Alpha) * stage1Alpha;
+            float hdrBoost = Mathf.Lerp(0.75f, 1.8f, stage2Alpha * pulseT);
+
+            Color c = new Color(haloColor.r * hdrBoost, haloColor.g * hdrBoost, haloColor.b * hdrBoost, Mathf.Clamp01(targetAlpha));
+            haloRenderer.GetPropertyBlock(_haloBlock);
+            _haloBlock.SetColor(BaseColorId, c);
+            _haloBlock.SetColor(ColorId, c);
+            haloRenderer.SetPropertyBlock(_haloBlock);
         }
 
         private void UpdateArrowTransform()
