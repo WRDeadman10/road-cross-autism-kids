@@ -94,6 +94,11 @@ InitTestScene*.unity*
 # MailSocket mailbox (local coordination log)
 docs/Team_mailbox.md
 
+# Unity XR/TestRunner generated temp files
+Assets/XR/Temp/
+Assets/XR/Temp.meta
+Assets/Resources/PerformanceTestRun*
+
 # Addressables default ignores, before user customizations
 /ServerData
 /[Aa]ssets/StreamingAssets/aa*
