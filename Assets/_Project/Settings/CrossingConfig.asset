@@ -15,7 +15,7 @@ MonoBehaviour:
   hintDelaySeconds: 30
   signalChangeDelaySeconds: 3
   carStopWaitBeforeWalkSeconds: 1.5
-  roadWidthMeters: 2.4
+  roadWidthMeters: 5
   pressReachMeters: 0.9
   carSpeedMetersPerSecond: 3
   masterVolume: 0.5

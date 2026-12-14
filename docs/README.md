@@ -56,6 +56,6 @@ To test a live change on the review call: **edit the value in Edit Mode, then pr
   ```
 - **Windows FPS Fallback**: `Builds/Windows/RoadCross.exe`
 
-## Controls
-- **VR (Quest)**: Physical room-scale walking only (no joystick/teleport). Reach out to poke the button. Menu button recenters; Right A restarts.
+## Controls & Play Area
+- **VR (Quest)**: Physical room-scale walking only (no joystick/teleport). Because the road is `5.0 m` wide (`~5.8 m` total walk), a **2.5 m x 7 m** play area is recommended. Reach out to poke the button. Menu button recenters; Right A restarts.
 - **Desktop FPS**: `WASD`/Arrows walk (`1.2 m/s`), Mouse look (`Esc` unlocks cursor), `E` or Left-Click within `0.9 m` presses button, `H` forces hint (debug), `R` restarts.
