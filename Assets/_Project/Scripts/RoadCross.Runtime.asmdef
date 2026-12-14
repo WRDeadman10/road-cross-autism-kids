@@ -1,0 +1,22 @@
+{
+    "name": "RoadCross.Runtime",
+    "rootNamespace": "RoadCross",
+    "references": [
+        "Unity.InputSystem",
+        "Unity.XR.Management",
+        "Unity.XR.OpenXR",
+        "Unity.XR.Interaction.Toolkit",
+        "Unity.XR.CoreUtils",
+        "Unity.TextMeshPro",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

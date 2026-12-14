@@ -91,6 +91,9 @@ crashlytics-build.properties
 # TestRunner generated files
 InitTestScene*.unity*
 
+# MailSocket mailbox (local coordination log)
+docs/Team_mailbox.md
+
 # Addressables default ignores, before user customizations
 /ServerData
 /[Aa]ssets/StreamingAssets/aa*
