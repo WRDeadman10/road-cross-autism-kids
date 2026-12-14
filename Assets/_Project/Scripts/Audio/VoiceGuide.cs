@@ -331,7 +331,10 @@ namespace RoadCross.Audio
             }
             else if (newState == CrossingState.Walk)
             {
-                ScheduleDelayed(VoiceLineId.vo_05_walk, 0.6f);
+                if (sessionController == null || !sessionController.TimedOutWaitingForCars)
+                {
+                    ScheduleDelayed(VoiceLineId.vo_05_walk, 0.6f);
+                }
             }
         }
 

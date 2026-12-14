@@ -20,8 +20,8 @@ MonoBehaviour:
   pressReachMeters: 0.9
   carSpeedMetersPerSecond: 5
   carBrakeDeceleration: 1.5
-  carsPerLane: 2
-  maxWaitForCarsSeconds: 14
+  carsPerLane: 3
+  maxWaitForCarsSeconds: 20
   masterVolume: 0.5
   ambientVolume: 0.2
   voiceEnabled: 1

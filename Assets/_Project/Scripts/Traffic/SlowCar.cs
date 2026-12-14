@@ -39,13 +39,15 @@ namespace RoadCross.Traffic
             waypoints == null || waypoints.Length < 3 || _segIndex == 0 || _segIndex >= waypoints.Length - 2
             || transform.position.z > 10.5f || transform.position.x < -48f;
 
-        public float DistanceToStopLine
+        public float DistanceToStopLine => RawDistanceToStopLine - _stopOffsetUpstream;
+
+        public float RawDistanceToStopLine
         {
             get
             {
                 if (waypoints == null || waypoints.Length < 5)
                 {
-                    return (stopLineX - directionX * _stopOffsetUpstream - (transform.position.x + directionX * frontBumperOffset)) * directionX;
+                    return (stopLineX - (transform.position.x + directionX * frontBumperOffset)) * directionX;
                 }
 
                 // Waypoint index 3 is the stop line; segments 0..2 are upstream, 3..end are downstream
@@ -62,11 +64,11 @@ namespace RoadCross.Traffic
                 {
                     dist += Vector3.Distance(waypoints[i], waypoints[i + 1]);
                 }
-                return dist - frontBumperOffset - _stopOffsetUpstream;
+                return dist - frontBumperOffset;
             }
         }
 
-        public bool IsStoppedAtStopLine => IsStopped && DistanceToStopLine >= -0.25f && DistanceToStopLine <= 1.5f;
+        public bool IsStoppedAtStopLine => IsStopped && RawDistanceToStopLine >= -0.25f && RawDistanceToStopLine <= 0.5f;
 
         private int _segIndex;
         private float _currentSpeed;

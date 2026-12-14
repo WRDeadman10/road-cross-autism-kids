@@ -35,6 +35,7 @@ namespace RoadCross.Core
         public bool IsPaused { get; private set; }
         public bool IsGuideActive => _guideActive;
         public bool IsHintActive => _hintActive;
+        public bool TimedOutWaitingForCars { get; private set; }
         public float SessionTime => _sessionTime;
         public float SignalChangingProgress =>
             (_signalChangeDelaySeconds + _carStopWaitBeforeWalkSeconds) > 0f
@@ -134,7 +135,8 @@ namespace RoadCross.Core
                     }
                     else if (_signalElapsed >= _maxWaitForCarsSeconds)
                     {
-                        SessionLog.Log(_sessionTime, "CarsStoppedTimeout");
+                        TimedOutWaitingForCars = true;
+                        UnityEngine.Debug.LogWarning($"[RoadCross] t={_sessionTime:F1}s CarsStoppedTimeout (safety timeout reached)");
                         TransitionTo(CrossingState.Walk);
                     }
                 }
@@ -167,6 +169,7 @@ namespace RoadCross.Core
             _signalElapsed = 0f;
             _carsStopped = false;
             _carsStoppedWaitElapsed = 0f;
+            TimedOutWaitingForCars = false;
             TransitionTo(CrossingState.SignalChanging);
         }
 
@@ -232,6 +235,7 @@ namespace RoadCross.Core
             _signalElapsed = 0f;
             _carsStopped = false;
             _carsStoppedWaitElapsed = 0f;
+            TimedOutWaitingForCars = false;
             _guideActive = false;
             _hintActive = false;
             IsPaused = false;

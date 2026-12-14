@@ -40,13 +40,13 @@ namespace RoadCross.Core
         [Min(0.5f)]
         public float carBrakeDeceleration = 1.5f;
 
-        [Tooltip("Number of active cars per lane (1 or 2).")]
-        [Range(1, 2)]
-        public int carsPerLane = 2;
+        [Tooltip("Number of active cars per lane (1 to 3).")]
+        [Range(1, 3)]
+        public int carsPerLane = 3;
 
         [Tooltip("Safety timeout (seconds) for Walk if cars have not finished stopping.")]
         [Min(3f)]
-        public float maxWaitForCarsSeconds = 12f;
+        public float maxWaitForCarsSeconds = 20f;
 
         [Header("Audio")]
         [Tooltip("Master volume (0..1), kept calm for sensory comfort.")]

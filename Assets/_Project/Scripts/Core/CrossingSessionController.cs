@@ -17,6 +17,7 @@ namespace RoadCross.Core
         public bool IsPaused => Machine != null && Machine.IsPaused;
         public bool IsGuideActive => Machine != null && Machine.IsGuideActive;
         public bool IsHintActive => Machine != null && Machine.IsHintActive;
+        public bool TimedOutWaitingForCars => Machine != null && Machine.TimedOutWaitingForCars;
 
         public event Action<CrossingState, CrossingState> StateChanged;
         public event Action GuideRequested;
