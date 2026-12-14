@@ -1,0 +1,15 @@
+{
+  "_note": "Calm, short, literal guidance for autistic children. Same words as the on-screen text where both exist. One instruction per line.",
+  "lines": [
+    {"id": "vo_01_intro",        "trigger": "Session start (after the fade-in, ~1.5 s)",                 "text": "Hello! Today we will practise crossing the road. The light is red, so we wait on the sidewalk."},
+    {"id": "vo_02_find_button",  "trigger": "~6 s after the intro ends, still WaitingForPress",          "text": "Can you see the pole with the button? Walk to the pole, and press the button."},
+    {"id": "vo_03_hint",         "trigger": "HintRequested (30 s without a press)",                       "text": "Look at the glowing button on the pole. Reach out, and press the button."},
+    {"id": "vo_04_pressed",      "trigger": "Button pressed (SignalChanging)",                            "text": "Good job! You pressed the button. Now we wait for the cars to stop."},
+    {"id": "vo_05_walk",         "trigger": "State -> Walk (after the soft walk tone)",                   "text": "The cars have stopped. The light is green. Now you can walk across the road."},
+    {"id": "vo_06_early_step",   "trigger": "Paused (stepped onto the road before Walk)",                 "text": "Let's wait on the sidewalk. Please step back."},
+    {"id": "vo_07_resumed",      "trigger": "Resumed (back on the start sidewalk)",                       "text": "Thank you for waiting. We cross when the light is green."},
+    {"id": "vo_08_complete",     "trigger": "Completed (reached the far sidewalk)",                       "text": "Well done! You crossed the road safely."},
+    {"id": "vo_09_restart_vr",   "trigger": "~4 s after Completed, VR only",                              "text": "When you are ready, walk back to the start to practise again."},
+    {"id": "vo_10_restart_fps",  "trigger": "~4 s after Completed, desktop only",                         "text": "When you are ready, press R to practise again."}
+  ]
+}

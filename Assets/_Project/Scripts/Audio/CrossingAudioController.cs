@@ -13,6 +13,8 @@ namespace RoadCross.Audio
         [SerializeField] private AudioSource ambientAudioSource;
         [SerializeField] private AudioSource walkToneAudioSource;
 
+        private float _ambientDuckMultiplier = 1f;
+
         private void Awake()
         {
             if (sessionController == null)
@@ -54,7 +56,16 @@ namespace RoadCross.Audio
             AudioListener.volume = sessionController.Config.masterVolume;
             if (ambientAudioSource != null)
             {
-                ambientAudioSource.volume = sessionController.Config.ambientVolume;
+                ambientAudioSource.volume = sessionController.Config.ambientVolume * _ambientDuckMultiplier;
+            }
+        }
+
+        public void SetAmbientDuckMultiplier(float multiplier)
+        {
+            _ambientDuckMultiplier = Mathf.Clamp01(multiplier);
+            if (sessionController != null && sessionController.Config != null && ambientAudioSource != null)
+            {
+                ambientAudioSource.volume = sessionController.Config.ambientVolume * _ambientDuckMultiplier;
             }
         }
 

@@ -41,6 +41,22 @@ namespace RoadCross.Core
         [Range(0f, 1f)]
         public float ambientVolume = 0.2f;
 
+        [Header("Voice Guidance (BT-20)")]
+        [Tooltip("Enable calm spoken voice guidance.")]
+        public bool voiceEnabled = true;
+
+        [Tooltip("Voice guidance volume (0..1).")]
+        [Range(0f, 1f)]
+        public float voiceVolume = 0.8f;
+
+        [Tooltip("Seconds after session start before the intro VO plays.")]
+        [Min(0f)]
+        public float introDelaySeconds = 1.5f;
+
+        [Tooltip("Seconds after intro VO ends before the find-button VO plays (if still WaitingForPress).")]
+        [Min(0f)]
+        public float findButtonDelaySeconds = 6f;
+
         [Header("Calm Messages")]
         [Tooltip("Shown calmly when the child steps onto the road before the Walk signal.")]
         public string earlyStepMessage = "Let's wait on the sidewalk. Please step back.";

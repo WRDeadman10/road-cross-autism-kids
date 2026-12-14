@@ -18,3 +18,4 @@ All third-party assets used in this project are free (CC0 preferred; CC-BY credi
 | brick_wall_001 (1k) | Poly Haven (`https://polyhaven.com/a/brick_wall_001`) | CC0 | Poly Haven | `Assets/_Project/Art/Textures/brick_wall_001_*.png` |
 | plastered_wall_02 (1k) | Poly Haven (`https://polyhaven.com/a/plastered_wall_02`) | CC0 | Poly Haven | `Assets/_Project/Art/Textures/plastered_wall_02_*.png` |
 | CityWorld.fbx (4 modular 2-3 storey building variants, trees, distant silhouettes) | Blender 5.1.2 (Blender MCP) | CC0 | Antigravity | `Assets/_Project/Art/Models/CityWorld.fbx` |
+| Voice-over (`vo_01_intro` .. `vo_10_restart_fps`) | ElevenLabs TTS (voice: Sarah), text by the project team | ElevenLabs account plan terms (attribution required on free tier) | ElevenLabs / Project Team | `Assets/_Project/Audio/VO/` |

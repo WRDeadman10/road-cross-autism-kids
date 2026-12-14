@@ -2508,6 +2508,8 @@ GameObject:
   - component: {fileID: 364142601}
   - component: {fileID: 364142602}
   - component: {fileID: 364142603}
+  - component: {fileID: 364142605}
+  - component: {fileID: 364142604}
   m_Layer: 0
   m_Name: _Systems
   m_TagString: Untagged
@@ -2580,6 +2582,128 @@ MonoBehaviour:
   sessionController: {fileID: 364142601}
   ambientAudioSource: {fileID: 1813200134}
   walkToneAudioSource: {fileID: 986550426}
+--- !u!82 &364142604
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364142599}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &364142605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364142599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d0fac265db400c4981cb43905161eb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoadCross.Runtime::RoadCross.Audio.VoiceGuide
+  sessionController: {fileID: 364142601}
+  audioController: {fileID: 364142603}
+  voiceAudioSource: {fileID: 364142604}
+  introClip: {fileID: 8300000, guid: 750713738a1f4a5438acb05b1145364e, type: 3}
+  findButtonClip: {fileID: 8300000, guid: e8abbd7bdce48f9438521dc43e3752b7, type: 3}
+  hintClip: {fileID: 8300000, guid: fd0e667f17b3ccf46bc3f2c617b4762f, type: 3}
+  pressedClip: {fileID: 8300000, guid: e41c7e9184f35624bb51d8c68759a9ad, type: 3}
+  walkClip: {fileID: 8300000, guid: 369000691603fbc488001485bb40427d, type: 3}
+  earlyStepClip: {fileID: 8300000, guid: 6fdb938acc85294498df7476fbeea34c, type: 3}
+  resumedClip: {fileID: 8300000, guid: f89f1bbeec49469419c47f37916ab62c, type: 3}
+  completeClip: {fileID: 8300000, guid: 38c667a5a9bb35444adf0ad6d145d8fd, type: 3}
+  restartVrClip: {fileID: 8300000, guid: 6c67eec6513feaa44a3ee1bdab937307, type: 3}
+  restartFpsClip: {fileID: 8300000, guid: 977bab67c0e41a34f94d8f110ef4e125, type: 3}
 --- !u!1 &372228538
 GameObject:
   m_ObjectHideFlags: 0
