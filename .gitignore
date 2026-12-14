@@ -120,3 +120,7 @@ Assets/Resources/PerformanceTestRun*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Secrets (API keys) - never commit
+.env
+.env.*
