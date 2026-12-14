@@ -15,3 +15,6 @@ All third-party assets used in this project are free (CC0 preferred; CC-BY credi
 | modular_street_seating (1k) | Poly Haven (`https://polyhaven.com/a/modular_street_seating`) | CC0 | Stuart Attenborrow | *(replaced by self-modelled StreetProps.fbx)* |
 | planter_box_01 (1k) | Poly Haven (`https://polyhaven.com/a/planter_box_01`) | CC0 | James Ray Cock | *(replaced by self-modelled StreetProps.fbx)* |
 | StreetProps.fbx (lamps, bench, planters) | Blender 5.1.2 (Blender MCP) | CC0 | Antigravity | `Assets/_Project/Art/Models/StreetProps.fbx` |
+| brick_wall_001 (1k) | Poly Haven (`https://polyhaven.com/a/brick_wall_001`) | CC0 | Poly Haven | `Assets/_Project/Art/Textures/brick_wall_001_*.png` |
+| plastered_wall_02 (1k) | Poly Haven (`https://polyhaven.com/a/plastered_wall_02`) | CC0 | Poly Haven | `Assets/_Project/Art/Textures/plastered_wall_02_*.png` |
+| CityWorld.fbx (4 modular 2-3 storey building variants, trees, distant silhouettes) | Blender 5.1.2 (Blender MCP) | CC0 | Antigravity | `Assets/_Project/Art/Models/CityWorld.fbx` |

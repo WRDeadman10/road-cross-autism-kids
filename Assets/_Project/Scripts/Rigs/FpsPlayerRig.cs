@@ -39,6 +39,8 @@ namespace RoadCross.Rigs
         private float _pitch;
         private bool _locomotionEnabled = true;
         private bool _cursorLocked = true;
+        private Pose _startPose;
+        private bool _hasStartPose;
 
         private void Awake()
         {
@@ -79,11 +81,14 @@ namespace RoadCross.Rigs
                 HandleLook();
             }
             HandleMovement();
+            CheckFallRecovery();
             UpdateCrosshair();
         }
 
         public void PlaceAt(Pose start)
         {
+            _startPose = start;
+            _hasStartPose = true;
             if (_controller != null) _controller.enabled = false;
             transform.SetPositionAndRotation(start.position, Quaternion.Euler(0f, start.rotation.eulerAngles.y, 0f));
             _pitch = 0f;
@@ -150,6 +155,24 @@ namespace RoadCross.Rigs
 
             Vector3 motion = _horizontalVelocity + Vector3.up * _verticalVelocity;
             _controller.Move(motion * Time.deltaTime);
+        }
+
+        private void CheckFallRecovery()
+        {
+            if (transform.position.y >= -2f) return;
+
+            Debug.Log("[RoadCross] Fall recovery");
+            if (_hasStartPose)
+            {
+                PlaceAt(_startPose);
+                return;
+            }
+
+            var startObj = GameObject.Find("PlayerStart");
+            var pose = startObj != null
+                ? new Pose(startObj.transform.position, startObj.transform.rotation)
+                : new Pose(new Vector3(0f, 0.05f, -0.4f), Quaternion.identity);
+            PlaceAt(pose);
         }
 
         private void OnInteractPerformed(InputAction.CallbackContext ctx)

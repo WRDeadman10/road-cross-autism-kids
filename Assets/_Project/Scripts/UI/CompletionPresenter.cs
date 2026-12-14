@@ -122,9 +122,9 @@ namespace RoadCross.UI
                 ? sessionController.Config.completeMessage
                 : "Well done! You crossed safely.";
 
-            if (fpsMessageText != null) fpsMessageText.text = $"★  {msg}";
+            if (fpsMessageText != null) fpsMessageText.text = msg;
             if (fpsSubText != null) fpsSubText.text = "Press R to practice again";
-            if (vrMessageText != null) vrMessageText.text = $"★  {msg}";
+            if (vrMessageText != null) vrMessageText.text = msg;
             if (vrSubText != null) vrSubText.text = "Walk back to the start";
 
             if (RigBootstrap.IsVRMode)
