@@ -63,6 +63,6 @@ To test a live change on the review call: **edit the value in Edit Mode, then pr
 ## Testing in the editor
 1. Open `Assets/_Project/Scenes/Crossing.unity` and press **Play** (with no XR headset connected, `RigBootstrap` in `Auto` mode spawns the Desktop FPS rig automatically).
 2. **Controls**: Move with `WASD` or Arrow keys, look with the Mouse (`Esc` unlocks the cursor, Left-Click locks it again), and press `E` or Left-Click within `0.9 m` of the pedestrian button on the pole to press it.
-3. **30 s Hint**: Wait `30 s` without pressing the button to see the gentle arrow + `"Press the button on the pole."` label + button glow (plus the edge arrow if looking > 50 deg away). Press **`H`** at any time while waiting to force the hint immediately.
+3. **14 s Guide & 30 s Hint**: At `14 s` (synced with `vo_02_find_button`), Stage 1 fades in the 3D arrow + `"Press the button on the pole."` label. At `30 s` without a press, Stage 2 adds the glowing button cap + off-screen edge arrow (when looking > 50 deg away). Press **`H`** at any time while waiting to force full Stage 2 immediately.
 4. **Early-step pause**: Step onto the road before `Walk` turns green to see the calm `"Let's wait on the sidewalk. Please step back."` panel; step back onto the sidewalk to auto-resume.
 5. **Restart**: Press **`R`** at any time (or after reaching the far sidewalk) to reset to `PlayerStart`.

@@ -6,7 +6,11 @@ namespace RoadCross.Core
     public sealed class CrossingConfig : ScriptableObject
     {
         [Header("Timings (seconds)")]
-        [Tooltip("Seconds without a button press before the gentle hint appears (client #1 requirement: 30s).")]
+        [Tooltip("Seconds without a button press before Stage 1 Guide (arrow + label + vo_02) appears.")]
+        [Min(0.5f)]
+        public float guideDelaySeconds = 14f;
+
+        [Tooltip("Seconds without a button press before Stage 2 Hint (glow + off-screen helper + vo_03) appears (client #1 requirement: 30s).")]
         [Min(1f)]
         public float hintDelaySeconds = 30f;
 
@@ -28,9 +32,21 @@ namespace RoadCross.Core
         public float pressReachMeters = 0.9f;
 
         [Header("Traffic (optional)")]
-        [Tooltip("Slow vehicle speed in meters per second.")]
+        [Tooltip("Slow vehicle cruise speed in meters per second.")]
         [Min(0.5f)]
-        public float carSpeedMetersPerSecond = 3f;
+        public float carSpeedMetersPerSecond = 4.5f;
+
+        [Tooltip("Gentle braking deceleration in m/s^2 (used for v^2 / 2a stopping distance).")]
+        [Min(0.5f)]
+        public float carBrakeDeceleration = 1.5f;
+
+        [Tooltip("Number of active cars per lane (1 or 2).")]
+        [Range(1, 2)]
+        public int carsPerLane = 2;
+
+        [Tooltip("Safety timeout (seconds) for Walk if cars have not finished stopping.")]
+        [Min(3f)]
+        public float maxWaitForCarsSeconds = 12f;
 
         [Header("Audio")]
         [Tooltip("Master volume (0..1), kept calm for sensory comfort.")]

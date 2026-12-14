@@ -189,6 +189,7 @@ namespace RoadCross.Audio
         {
             if (sessionController == null) return;
             sessionController.StateChanged += OnStateChanged;
+            sessionController.GuideRequested += OnGuideRequested;
             sessionController.HintRequested += OnHintRequested;
             sessionController.Paused += OnPaused;
             sessionController.Resumed += OnResumed;
@@ -199,6 +200,7 @@ namespace RoadCross.Audio
         {
             if (sessionController == null) return;
             sessionController.StateChanged -= OnStateChanged;
+            sessionController.GuideRequested -= OnGuideRequested;
             sessionController.HintRequested -= OnHintRequested;
             sessionController.Paused -= OnPaused;
             sessionController.Resumed -= OnResumed;
@@ -260,12 +262,6 @@ namespace RoadCross.Audio
                 if (next != VoiceLineId.None)
                 {
                     PlayClipIfAvailable(next, targetVol);
-                }
-                else if (finished == VoiceLineId.vo_01_intro && _waitingFindButtonAfterIntro && !_playedFindButton)
-                {
-                    _waitingFindButtonAfterIntro = false;
-                    float delay = cfg != null ? cfg.findButtonDelaySeconds : 6f;
-                    ScheduleDelayed(VoiceLineId.vo_02_find_button, delay);
                 }
             }
 
@@ -337,6 +333,13 @@ namespace RoadCross.Audio
             {
                 ScheduleDelayed(VoiceLineId.vo_05_walk, 0.6f);
             }
+        }
+
+        private void OnGuideRequested()
+        {
+            if (_playedFindButton) return;
+            _waitingFindButtonAfterIntro = false;
+            TriggerLine(VoiceLineId.vo_02_find_button);
         }
 
         private void OnHintRequested()

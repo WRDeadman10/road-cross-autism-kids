@@ -12,14 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d4b329e95faf3144b37192ff328b835, type: 3}
   m_Name: CrossingConfig
   m_EditorClassIdentifier: RoadCross.Runtime::RoadCross.Core.CrossingConfig
+  guideDelaySeconds: 14
   hintDelaySeconds: 30
   signalChangeDelaySeconds: 3
   carStopWaitBeforeWalkSeconds: 1.5
   roadWidthMeters: 5
   pressReachMeters: 0.9
-  carSpeedMetersPerSecond: 3
+  carSpeedMetersPerSecond: 5
+  carBrakeDeceleration: 1.5
+  carsPerLane: 2
+  maxWaitForCarsSeconds: 14
   masterVolume: 0.5
   ambientVolume: 0.2
+  voiceEnabled: 1
+  voiceVolume: 0.8
+  introDelaySeconds: 1.5
+  findButtonDelaySeconds: 6
   earlyStepMessage: Let's wait on the sidewalk. Please step back.
   hintMessage: Press the button on the pole.
   completeMessage: Well done! You crossed safely.

@@ -15,9 +15,11 @@ namespace RoadCross.Core
 
         public CrossingState State => Machine != null ? Machine.State : CrossingState.WaitingForPress;
         public bool IsPaused => Machine != null && Machine.IsPaused;
+        public bool IsGuideActive => Machine != null && Machine.IsGuideActive;
         public bool IsHintActive => Machine != null && Machine.IsHintActive;
 
         public event Action<CrossingState, CrossingState> StateChanged;
+        public event Action GuideRequested;
         public event Action HintRequested;
         public event Action HintCleared;
         public event Action Paused;
@@ -28,6 +30,7 @@ namespace RoadCross.Core
         {
             Machine = new CrossingStateMachine(config);
             Machine.StateChanged += (oldState, newState) => StateChanged?.Invoke(oldState, newState);
+            Machine.GuideRequested += () => GuideRequested?.Invoke();
             Machine.HintRequested += () => HintRequested?.Invoke();
             Machine.HintCleared += () => HintCleared?.Invoke();
             Machine.Paused += () => Paused?.Invoke();

@@ -163,5 +163,75 @@ namespace RoadCross.Tests
             Assert.AreEqual(CrossingState.Completed, sm.State);
             Assert.IsTrue(completed);
         }
+
+        [Test]
+        public void OnCarsStopped_WaitsForCarsPlusDelay_AndTimesOutAtMaxWait()
+        {
+            // 1. Event-driven path: Walk waits for OnCarsStopped + carStopWaitBeforeWalkSeconds (1.5s)
+            var sm = new CrossingStateMachine(30f, 3f, 1.5f, 12f);
+            sm.SetWaitForCarsEvent(true);
+            sm.OnButtonPressed();
+            Assert.AreEqual(CrossingState.SignalChanging, sm.State);
+
+            sm.Tick(6f);
+            Assert.AreEqual(CrossingState.SignalChanging, sm.State); // Still waiting for cars
+
+            sm.OnCarsStopped();
+            sm.Tick(1.0f);
+            Assert.AreEqual(CrossingState.SignalChanging, sm.State); // Waiting 1.5s after cars stopped
+            sm.Tick(0.6f);
+            Assert.AreEqual(CrossingState.Walk, sm.State);
+
+            // 2. Timeout path: if cars never report stopped, transitions at maxWaitForCarsSeconds (12s)
+            sm.Restart();
+            sm.OnButtonPressed();
+            sm.Tick(11.9f);
+            Assert.AreEqual(CrossingState.SignalChanging, sm.State);
+            sm.Tick(0.2f);
+            Assert.AreEqual(CrossingState.Walk, sm.State);
+
+            // 3. Traffic-disabled path: pure timer (4.5s)
+            sm.Restart();
+            sm.SetWaitForCarsEvent(false);
+            sm.OnButtonPressed();
+            sm.Tick(4.5f);
+            Assert.AreEqual(CrossingState.Walk, sm.State);
+        }
+
+        [Test]
+        public void GuideRequested_FiresOnceAtGuideDelay_NotWhilePausedOrAfterPress()
+        {
+            var sm = new CrossingStateMachine(30f, 3f, 1.5f, 12f, 14f);
+            int guideCount = 0;
+            int hintCount = 0;
+            sm.GuideRequested += () => guideCount++;
+            sm.HintRequested += () => hintCount++;
+
+            sm.Tick(13.9f);
+            Assert.AreEqual(0, guideCount);
+
+            // Paused -> does not advance guide timer
+            sm.OnPlayerEnteredRoad();
+            sm.Tick(5f);
+            Assert.AreEqual(0, guideCount);
+
+            sm.OnPlayerReturnedToSidewalk();
+            sm.Tick(0.2f);
+            Assert.AreEqual(1, guideCount);
+            Assert.IsTrue(sm.IsGuideActive);
+            Assert.AreEqual(0, hintCount);
+
+            // HintRequested still fires at 30s
+            sm.Tick(16f);
+            Assert.AreEqual(1, guideCount);
+            Assert.AreEqual(1, hintCount);
+            Assert.IsTrue(sm.IsHintActive);
+
+            // Does not fire after press
+            sm.Restart();
+            sm.OnButtonPressed();
+            sm.Tick(20f);
+            Assert.AreEqual(1, guideCount);
+        }
     }
 }

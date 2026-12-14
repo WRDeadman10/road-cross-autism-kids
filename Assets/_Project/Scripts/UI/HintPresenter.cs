@@ -47,8 +47,11 @@ namespace RoadCross.UI
         private MaterialPropertyBlock _arrowBlock;
         private Vector3 _arrowRestLocalPos;
         private Vector3 _arrowRestLocalScale;
+        private bool _guideVisible;
         private bool _hintVisible;
+        private bool _paused;
         private float _visibilityAlpha;
+        private float _glowAlpha;
         private float _hintElapsed;
 
         private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
@@ -75,7 +78,7 @@ namespace RoadCross.UI
             {
                 worldLabelText.text = sessionController.Config.hintMessage;
             }
-            ApplyAlpha(0f, 0f);
+            ApplyAlpha(0f, 0f, 0f);
             SetOffscreenVisible(false, true);
         }
 
@@ -86,8 +89,11 @@ namespace RoadCross.UI
 
             if (sessionController != null)
             {
+                sessionController.GuideRequested += OnGuideRequested;
                 sessionController.HintRequested += OnHintRequested;
                 sessionController.HintCleared += OnHintCleared;
+                sessionController.Paused += OnPaused;
+                sessionController.Resumed += OnResumed;
                 sessionController.StateChanged += OnStateChanged;
             }
         }
@@ -99,8 +105,11 @@ namespace RoadCross.UI
 
             if (sessionController != null)
             {
+                sessionController.GuideRequested -= OnGuideRequested;
                 sessionController.HintRequested -= OnHintRequested;
                 sessionController.HintCleared -= OnHintCleared;
+                sessionController.Paused -= OnPaused;
+                sessionController.Resumed -= OnResumed;
                 sessionController.StateChanged -= OnStateChanged;
             }
         }
@@ -112,12 +121,18 @@ namespace RoadCross.UI
 
         private void Update()
         {
-            float target = _hintVisible ? 1f : 0f;
-            float dur = _hintVisible ? fadeInSeconds : fadeOutSeconds;
-            float speed = dur > 0f ? 1f / dur : 100f;
-            _visibilityAlpha = Mathf.MoveTowards(_visibilityAlpha, target, speed * Time.deltaTime);
+            bool showStage1 = (_guideVisible || _hintVisible) && !_paused;
+            bool showStage2 = _hintVisible && !_paused;
 
-            if (_visibilityAlpha <= 0.001f && !_hintVisible)
+            float dur = showStage1 ? fadeInSeconds : fadeOutSeconds;
+            float speed = dur > 0f ? 1f / dur : 100f;
+            _visibilityAlpha = Mathf.MoveTowards(_visibilityAlpha, showStage1 ? 1f : 0f, speed * Time.deltaTime);
+
+            float glowDur = showStage2 ? fadeInSeconds : fadeOutSeconds;
+            float glowSpeed = glowDur > 0f ? 1f / glowDur : 100f;
+            _glowAlpha = Mathf.MoveTowards(_glowAlpha, showStage2 ? 1f : 0f, glowSpeed * Time.deltaTime);
+
+            if (_visibilityAlpha <= 0.001f && !showStage1)
             {
                 if (arrowRoot != null && arrowRoot.gameObject.activeSelf) arrowRoot.gameObject.SetActive(false);
                 if (worldLabelGroup != null && worldLabelGroup.gameObject.activeSelf) worldLabelGroup.gameObject.SetActive(false);
@@ -132,9 +147,9 @@ namespace RoadCross.UI
             float pulseT = 0.5f + 0.5f * Mathf.Sin((_hintElapsed / Mathf.Max(2.5f, pulsePeriodSeconds)) * Mathf.PI * 2f);
             float pulseIntensity = Mathf.Lerp(0.6f, 1.0f, pulseT);
 
-            ApplyAlpha(_visibilityAlpha, pulseIntensity);
+            ApplyAlpha(_visibilityAlpha, _glowAlpha, pulseIntensity);
             UpdateArrowTransform();
-            UpdateOffscreenHelper();
+            UpdateOffscreenHelper(showStage2);
         }
 
         private void OnForceHintPerformed(InputAction.CallbackContext ctx)
@@ -142,10 +157,25 @@ namespace RoadCross.UI
             sessionController?.ForceHint();
         }
 
+        private void OnGuideRequested()
+        {
+            _guideVisible = true;
+            if (_visibilityAlpha <= 0.001f) _hintElapsed = 0f;
+
+            if (worldLabelText != null && sessionController != null && sessionController.Config != null)
+            {
+                worldLabelText.text = sessionController.Config.hintMessage;
+            }
+            if (arrowRoot != null) arrowRoot.gameObject.SetActive(true);
+            if (worldLabelGroup != null) worldLabelGroup.gameObject.SetActive(true);
+        }
+
         private void OnHintRequested()
         {
+            bool wasStage1 = _guideVisible && _visibilityAlpha > 0.01f;
+            _guideVisible = true;
             _hintVisible = true;
-            _hintElapsed = 0f;
+            if (!wasStage1) _hintElapsed = 0f;
 
             if (worldLabelText != null && sessionController != null && sessionController.Config != null)
             {
@@ -163,20 +193,37 @@ namespace RoadCross.UI
 
         private void OnHintCleared()
         {
+            _guideVisible = false;
             _hintVisible = false;
+        }
+
+        private void OnPaused()
+        {
+            _paused = true;
+        }
+
+        private void OnResumed()
+        {
+            _paused = false;
+            if (sessionController != null && sessionController.State == CrossingState.WaitingForPress && (_guideVisible || _hintVisible))
+            {
+                if (arrowRoot != null) arrowRoot.gameObject.SetActive(true);
+                if (worldLabelGroup != null) worldLabelGroup.gameObject.SetActive(true);
+            }
         }
 
         private void OnStateChanged(CrossingState oldState, CrossingState newState)
         {
             if (newState != CrossingState.WaitingForPress)
             {
+                _guideVisible = false;
                 _hintVisible = false;
             }
         }
 
-        private void ApplyAlpha(float alpha, float pulseIntensity)
+        private void ApplyAlpha(float alpha, float glowAlpha, float pulseIntensity)
         {
-            ApplyButtonGlow(alpha * pulseIntensity);
+            ApplyButtonGlow(glowAlpha * pulseIntensity);
 
             if (worldLabelGroup != null)
             {
@@ -232,11 +279,11 @@ namespace RoadCross.UI
             }
         }
 
-        private void UpdateOffscreenHelper()
+        private void UpdateOffscreenHelper(bool showHelper)
         {
             Transform head = GetHeadTransform();
             Transform target = buttonCapRenderer != null ? buttonCapRenderer.transform : transform;
-            if (head == null || target == null || !_hintVisible)
+            if (head == null || target == null || !showHelper)
             {
                 SetOffscreenVisible(false, true);
                 return;
@@ -276,14 +323,14 @@ namespace RoadCross.UI
             if (fpsOffscreenGroup != null)
             {
                 bool showFps = visible && !useVR;
-                fpsOffscreenGroup.alpha = showFps ? _visibilityAlpha : 0f;
+                fpsOffscreenGroup.alpha = showFps ? _glowAlpha : 0f;
                 if (fpsOffscreenArrowText != null && showFps) fpsOffscreenArrowText.text = glyph;
             }
 
             if (vrOffscreenGroup != null)
             {
                 bool showVr = visible && useVR;
-                vrOffscreenGroup.alpha = showVr ? _visibilityAlpha : 0f;
+                vrOffscreenGroup.alpha = showVr ? _glowAlpha : 0f;
                 if (vrOffscreenArrowText != null && showVr) vrOffscreenArrowText.text = glyph;
             }
         }
